@@ -1,6 +1,6 @@
 # Upstream's image, pinned. The wrapper only adds the Railway entrypoint and the first-boot
 # admin setup; upstream's own entrypoint still runs first and hands /data to the node user.
-FROM ghcr.io/bretzel-app/crumbs:0.38.0
+FROM ghcr.io/bretzel-app/crumbs:0.40.0
 
 COPY --chmod=0755 railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
 COPY railway/ /app/railway/
