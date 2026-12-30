@@ -16,7 +16,9 @@ Deploy, wait for the green check, and open the Railway domain. Sign in with `ADM
 
 **Forgot the admin password?** Crumbs has no reset email. Set a new `ADMIN_PASSWORD` and add `RESET_ADMIN_PASSWORD=true` on the Variables tab. After the restart the admin signs in with the new password; then remove `RESET_ADMIN_PASSWORD`. Changing `ADMIN_PASSWORD` alone does nothing after the first boot.
 
-**Custom domain:** add it in Settings > Networking, then set `ORIGIN=https://notes.example.com` (exactly what you type in the browser, no trailing slash). Without the right `ORIGIN`, image uploads are refused.
+**Custom domain:** add it in Settings > Networking, then set `ORIGIN=https://notes.example.com` (exactly what you type in the browser, no trailing slash). Without the right `ORIGIN`, uploading, deleting, sharing and signing out are refused.
+
+**Upgrading from 0.39.0 or older:** those versions let a script inside an uploaded SVG image [act as the person who opened it](https://github.com/bretzel-app/crumbs/security/advisories/GHSA-hmxg-7m7q-qj7g). After the upgrade, ask everyone to clear their browser cache, which can hold an old copy for a year, and look for SVG images and administrators you don't recognize. ICO and TIFF images can't be uploaded any more.
 
 **Connect an AI assistant (MCP):** in Crumbs, create an API key in **Settings**, then point your MCP client at `https://your-app.up.railway.app/api/mcp` with the header `Authorization: Bearer <key>`.
 
@@ -48,7 +50,7 @@ Deploy, wait for the green check, and open the Railway domain. Sign in with `ADM
 - **ORIGIN** is set from the Railway domain, so SvelteKit's upload check and OAuth callbacks work without setup. Set it yourself for a custom domain.
 - **Client address:** login lockout (5 failed attempts locks an address out for 15 minutes) uses the real visitor's address from Railway's edge (`X-Real-IP`), so a stranger's guesses don't lock you out.
 - **Uploads:** images up to 10 MB (`BODY_SIZE_LIMIT=12M` leaves room for the thumbnail).
-- **Memory:** Crumbs idles at about 30 MB. Linux keeps uploaded and viewed images in its page cache, which Railway counts as the service's memory, so the template drops that cache every 15 minutes.
+- **Memory:** Crumbs uses about 40 MB after a start and about 110 MB in use. Linux keeps uploaded and viewed images in its page cache, which Railway counts as the service's memory, so the template drops that cache every 15 minutes.
 - **Healthcheck:** `/login`.
 - **Image:** upstream's `ghcr.io/bretzel-app/crumbs:0.40.0`, pinned, plus a small entrypoint. The schema upgrades itself on start when the version is bumped.
 
